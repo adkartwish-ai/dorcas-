@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joyeux anniversaire Dorcas !</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #e8478b;
+    --or: #ffd166;
+    --prune: #6f2a66;
+    --prune-fonce: #3f1a3b;
+    /* Nom de la photo de Dorcas, dans le même dossier que index.html */
+    --photo: url("dorcas.jpg");
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    font-family: "Poppins", system-ui, sans-serif;
+    color: #fff;
+    text-align: center;
+    min-height: 100vh;
+    padding: 1rem 0.75rem 2.5rem;
+    overflow-x: hidden;
+  }
+  /* Fond fixe : la photo de Dorcas sous un voile rose léger */
+  .fond {
+    position: fixed; inset: 0; z-index: -1;
+    background:
+      linear-gradient(rgba(245,160,175,0.35), rgba(220,170,235,0.45)),
+      var(--photo) 70% center / cover,
+      linear-gradient(160deg, #f5a0af, #e8b4e8);
+  }
+  .page {
+    max-width: 34rem;
+    margin: 0 auto;
+    display: grid;
+    gap: 1.1rem;
+  }
+
+  /* Panneau avec la photo derrière le texte (hero, vœux, messages, fin) */
+  .panneau, .cadeau {
+    border-radius: 1.5rem;
+    border: 3px solid var(--rose);
+    background:
+      linear-gradient(rgba(63,26,59,0.5), rgba(63,26,59,0.68)),
+      var(--photo) 70% 25% / cover,
+      linear-gradient(135deg, #8e2de2, #e8478b);
+    text-shadow: 0 1px 6px rgba(0,0,0,0.75);
+    box-shadow: 0 8px 28px rgba(63,26,59,0.35);
+  }
+  .panneau { padding: 1.75rem 1.25rem 2rem; }
+
+  .emoji-haut { font-size: 2.4rem; }
+  h1 {
+    font-family: "Pacifico", cursive;
+    font-weight: 400;
+    font-size: clamp(2.5rem, 12vw, 3.6rem);
+    line-height: 1.25;
+    color: #ffc2dd;
+    margin: 0.5rem 0 0.75rem;
+  }
+  .nom {
+    font-weight: 600;
+    font-size: clamp(1.5rem, 7vw, 2rem);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* Cadre coloré pour « De la part de » */
+  .de {
+    display: inline-block;
+    margin-top: 1.1rem;
+    padding: 0.8rem 1.6rem 0.95rem;
+    border-radius: 1.2rem;
+    border: 3px solid var(--or);
+    background: linear-gradient(135deg, #f0568f, #9b3fd0);
+    box-shadow: 0 0 0 4px rgba(255,255,255,0.25), 0 6px 18px rgba(0,0,0,0.35);
+  }
+  .de span { display: block; font-size: 1rem; }
+  .de strong { display: block; font-family: "Pacifico", cursive; font-weight: 400; font-size: 1.7rem; line-height: 1.4; }
+
+  /* Date bien lisible */
+  .date {
+    display: inline-block;
+    margin-top: 1.1rem;
+    background: var(--or);
+    color: var(--prune-fonce);
+    font-weight: 600;
+    font-size: 1.45rem;
+    padding: 0.4rem 1.4rem;
+    border-radius: 999px;
+    text-shadow: none;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.35);
+  }
+  .intro { margin-top: 1.5rem; line-height: 1.8; font-size: 1.05rem; }
+
+  h2 { font-weight: 600; font-size: 1.4rem; margin-bottom: 1rem; }
+  .etiquette {
+    justify-self: center;
+    margin: 0.5rem 0 0;
+    padding: 0.5rem 1.4rem;
+    border-radius: 999px;
+    background: rgba(63,26,59,0.85);
+    border: 2px solid var(--rose);
+    text-shadow: none;
+  }
+
+  .voeux { display: grid; gap: 0.8rem; text-align: left; }
+  .voeu {
+    background: rgba(255,255,255,0.16);
+    border-left: 6px solid #ff8fb8;
+    border-radius: 1rem;
+    padding: 0.9rem 1.1rem;
+    line-height: 1.55;
+  }
+
+  .cadeaux { display: grid; gap: 1rem; }
+  .cadeau { padding: 1.3rem 1.1rem 1.4rem; }
+  .cadeau.cache { display: none; }
+  .cadeau.arrive { animation: apparait 0.7s ease; }
+  .cadeau .icone { font-size: 2.2rem; display: block; }
+  .message {
+    display: none;
+    margin-top: 1.1rem;
+    line-height: 1.7;
+    font-size: 1.05rem;
+    text-align: left;
+  }
+  .message .de-qui { display: block; margin-top: 1rem; text-align: right; font-weight: 600; }
+  .cadeau.ouvert .message { display: block; animation: apparait 0.7s ease; }
+  .cadeau.ouvert .btn { display: none; }
+
+  .btn {
+    font: inherit; font-weight: 600;
+    color: #fff;
+    background: linear-gradient(135deg, #f0568f, #c13584);
+    border: 0; border-radius: 999px;
+    padding: 0.8rem 1.6rem;
+    margin-top: 1rem;
+    cursor: pointer;
+    text-shadow: none;
+    box-shadow: 0 4px 14px rgba(193,53,132,0.5);
+    transition: transform 0.15s;
+  }
+  .btn:hover, .btn:focus-visible { transform: scale(1.05); outline: none; }
+  .btn:focus-visible { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--rose); }
+
+  .final { display: none; }
+  .final.visible { display: block; animation: apparait 0.7s ease; }
+  .btn-fete { font-size: 1.15rem; margin-top: 0; }
+  .signature { margin-top: 1.5rem; line-height: 1.7; }
+  .signature strong { font-family: "Pacifico", cursive; font-weight: 400; font-size: 1.6rem; color: #ffc2dd; }
+
+  .piece { position: fixed; top: -2rem; z-index: 10; pointer-events: none; will-change: transform; }
+  @keyframes chute { to { transform: translateY(110vh) rotate(var(--rot)); } }
+  @keyframes apparait { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .cadeau.arrive, .cadeau.ouvert .message, .final.visible { animation: none; }
+    .piece { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="fond" aria-hidden="true"></div>
+
+<main class="page">
+
+  <header class="panneau">
+    <div class="emoji-haut" aria-hidden="true">🎂🎉</div>
+    <h1>Joyeux anniversaire !</h1>
+    <p class="nom">M’paki Dorcas</p>
+    <p class="de"><span>💌 De la part de</span><strong>Akpou Jean Eudes</strong></p><br>
+    <p class="date">🎄 24 décembre 🎂</p>
+    <p class="intro">
+      Aujourd’hui, c’est ton jour, et je voulais être parmi les premiers à te le dire :
+      <strong>joyeux anniversaire, Dorcas !</strong>
+      Que cette nouvelle année de ta vie soit remplie de lumière, de sourires et de belles surprises.
+    </p>
+  </header>
+
+  <section class="panneau">
+    <h2>Mes vœux pour toi 🌟</h2>
+    <div class="voeux">
+      <p class="voeu">💖 Beaucoup de bonheur, chaque jour, même les jours de pluie.</p>
+      <p class="voeu">🩺 Une excellente santé et une énergie qui ne s’éteint jamais.</p>
+      <p class="voeu">📚 Des réussites dans tout ce que tu entreprends.</p>
+      <p class="voeu">🤝 Des amis sincères et des belles rencontres qui te font grandir.</p>
+    </div>
+  </section>
+
+  <h2 class="etiquette">Tes surprises 🎁</h2>
+
+  <section class="cadeaux">
+    <div class="cadeau" id="c1">
+      <span class="icone" aria-hidden="true">🎁</span>
+      <button class="btn" type="button" id="b1">Ouvrir le premier message</button>
+      <p class="message">
+        Dicton du 24 décembre : quand le gâteau arrive, même le régime fait semblant de dormir. Et celle qui dit « juste une petite part » en prend toujours trois ! 😂
+        <span class="de-qui">— Akpou Jean Eudes 💌</span>
+      </p>
+    </div>
+
+    <div class="cadeau cache" id="c2">
+      <span class="icone" aria-hidden="true">🎁</span>
+      <button class="btn" type="button" id="b2">Ouvrir le deuxième message</button>
+      <p class="message">
+        Dorcas, soyons honnêtes : naître le 24 décembre, c’est une stratégie. Tu voulais voler la vedette au Père Noël, et ça marche ! 🎅<br><br>
+        Attention, aujourd’hui quelqu’un va forcément te dire : « Ton cadeau d’anniversaire, c’est aussi ton cadeau de Noël. » Réponds calmement : « Non. Deux fêtes, deux cadeaux. Je sais compter. » 😤<br><br>
+        Et si on te demande ton âge, dis : « Je suis en promotion : un an de plus offert, livraison gratuite. »<br><br>
+        Allez, avoue, tu as ri là. Même un tout petit peu ! 😂
+        <span class="de-qui">— Akpou Jean Eudes 💌</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="panneau final" id="final">
+    <button class="btn btn-fete" type="button" id="fete">🎊 Lancer les confettis</button>
+    <p class="signature">
+      Avec toute mon affection,<br>
+      <strong>Akpou Jean Eudes</strong>
+    </p>
+  </section>
+
+</main>
+
+<script>
+  var c1 = document.getElementById("c1");
+  var c2 = document.getElementById("c2");
+  var b1 = document.getElementById("b1");
+  var b2 = document.getElementById("b2");
+  var fin = document.getElementById("final");
+
+  // Le premier bouton ouvre le premier message, puis le deuxième cadeau apparaît
+  b1.addEventListener("click", function () {
+    c1.classList.add("ouvert");
+    c1.querySelector(".icone").textContent = "💌";
+    c2.classList.remove("cache");
+    c2.classList.add("arrive");
+  });
+
+  // Le deuxième bouton ouvre le deuxième message, puis le bouton de confettis apparaît
+  b2.addEventListener("click", function () {
+    c2.classList.add("ouvert");
+    c2.querySelector(".icone").textContent = "😂";
+    fin.classList.add("visible");
+  });
+
+  var PIECES = ["🌸", "🌺", "🌷", "🌼", "💐", "🎊", "🎉", "✨", "💖"];
+  var COULEURS = ["#f6c76f", "#ff8fa3", "#ffffff", "#b388eb", "#7bdff2", "#e8478b"];
+
+  function lancer() {
+    for (var i = 0; i < 90; i++) {
+      var p = document.createElement("span");
+      p.className = "piece";
+      if (i % 2 === 0) {
+        p.textContent = PIECES[Math.floor(Math.random() * PIECES.length)];
+        p.style.fontSize = (1.2 + Math.random() * 1.4) + "rem";
+      } else {
+        p.style.width = (6 + Math.random() * 6) + "px";
+        p.style.height = (10 + Math.random() * 😎 + "px";
+        p.style.background = COULEURS[Math.floor(Math.random() * COULEURS.length)];
+      }
+      var duree = 2.5 + Math.random() * 2.5;
+      p.style.left = Math.random() * 100 + "vw";
+      p.style.setProperty("--rot", (Math.random() * 900 - 450) + "deg");
+      p.style.animation = "chute " + duree + "s ease-in " + (Math.random() * 0.😎 + "s forwards";
+      document.body.appendChild(p);
+      (function (el, d) { setTimeout(function () { el.remove(); }, (d + 1) * 1000); })(p, duree);
+    }
+  }
+
+  document.getElementById("fete").addEventListener("click", lancer);
+</script>
+</body>
+</html>
